@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini Banner Generator — AI-Powered Campaign Banners</title>
+  <meta name="description" content="Generate stunning, theme-aware promotional banners powered by Google Gemini AI. Choose your campaign type, emotion, and let AI craft perfect banner copy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="brand-icon">✦</span>
+        <span class="brand-name">BannerAI</span>
+        <span class="brand-badge">Gemini Powered</span>
+      </div>
+      <div class="nav-status" id="statusIndicator">
+        <span class="status-dot offline"></span>
+        <span class="status-text">Connecting...</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1 class="hero-title">Generate Banners<br><span class="hero-accent">That Actually Convert</span></h1>
+    <p class="hero-sub">Powered by Google Gemini — craft 3 unique, theme-aware banner variations in seconds</p>
+  </header>
+
+  <!-- Main App -->
+  <main class="app-container">
+
+    <!-- Input Panel -->
+    <section class="glass-card form-card" aria-label="Campaign settings">
+      <div class="form-card-header">
+        <h2>Campaign Details</h2>
+        <p>Tell Gemini about your campaign</p>
+      </div>
+
+      <form id="generatorForm" novalidate>
+        <div class="form-grid">
+
+          <!-- Campaign Name -->
+          <div class="field-group field-wide">
+            <label for="campaignName" class="field-label">Campaign Name <span class="required">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon">✦</span>
+              <input
+                type="text"
+                id="campaignName"
+                class="field-input"
+                placeholder="e.g., Summer Sale, Diwali Bonanza, Product Launch"
+                required
+                autocomplete="off"
+              >
+            </div>
+          </div>
+
+          <!-- Campaign Type -->
+          <div class="field-group">
+            <label for="campaignType" class="field-label">Campaign Type <span class="required">*</span></label>
+            <div class="select-wrap">
+              <select id="campaignType" class="field-select" required>
+                <option value="">— Select Type —</option>
+                <option value="sale">🛍️ Sale</option>
+                <option value="festival">🎉 Festival</option>
+                <option value="event">📅 Event</option>
+                <option value="announcement">📢 Announcement</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <!-- Emotion -->
+          <div class="field-group">
+            <label for="emotion" class="field-label">Emotion / Tone <span class="required">*</span></label>
+            <div class="select-wrap">
+              <select id="emotion" class="field-select" required>
+                <option value="">— Select Tone —</option>
+                <option value="exciting">⚡ Exciting</option>
+                <option value="professional">💼 Professional</option>
+                <option value="urgent">🔥 Urgent</option>
+                <option value="playful">🎈 Playful</option>
+                <option value="inspirational">🌟 Inspirational</option>
+                <option value="elegant">💎 Elegant</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <!-- Theme description (optional) -->
+          <div class="field-group field-wide">
+            <label for="themeDesc" class="field-label">Theme / Context <span class="optional">(optional)</span></label>
+            <div class="input-wrap">
+              <textarea
+                id="themeDesc"
+                class="field-textarea"
+                placeholder="e.g., Beach vibes, sunscreen and swimwear brand targeting millennials…"
+                rows="2"
+              ></textarea>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="submit" class="btn-generate" id="generateBtn">
+            <span class="btn-content" id="btnContent">
+              <span class="btn-icon">✦</span>
+              <span id="btnText">Generate with Gemini</span>
+            </span>
+            <div class="btn-shimmer"></div>
+          </button>
+          <button type="button" class="btn-suggest" id="aiSuggestionBtn">
+            💡 Suggest Name
+          </button>
+        </div>
+
+        <!-- Alert -->
+        <div id="alertBox" class="alert-box hidden" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- Banners Output -->
+    <section id="bannersSection" class="banners-section hidden" aria-label="Generated banners">
+      <div class="section-header">
+        <h2 class="section-title">Your Banners</h2>
+        <p class="section-sub" id="sectionMeta">AI-generated with Gemini</p>
+      </div>
+      <div id="bannersGrid" class="banners-grid">
+        <!-- Banner cards appear here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>Built with <span class="heart">♥</span> using Google Gemini &amp; Flask · BannerAI 2026</p>
+  </footer>
+
+  <!-- Hidden download canvas container -->
+  <div id="downloadStage" style="position:fixed;left:-9999px;top:-9999px;pointer-events:none;"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

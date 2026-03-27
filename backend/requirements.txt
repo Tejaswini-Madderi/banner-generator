@@ -1,0 +1,28 @@
+# FastAPI core
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+
+# Database
+sqlalchemy==2.0.31
+aiomysql==0.2.0
+alembic==1.13.2
+
+# Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Validation
+pydantic[email]==2.8.2
+
+# HTTP client (for image service calls)
+httpx==0.27.0
+
+# Testing
+pytest==8.2.2
+pytest-asyncio==0.23.7
+httpx==0.27.0
+
+# Legacy Django deps (kept for reference — not used by FastAPI app)
+# Django==4.2.7
+# djangorestframework==3.14.0
+# django-cors-headers==4.3.1

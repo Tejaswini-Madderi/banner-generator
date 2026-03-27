@@ -1,0 +1,19 @@
+# Node
+node_modules/
+.next/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Env files
+.env
+
+# VS Code
+.vscode/
+.kiro/
+
+# Database
+*.sqlite
+db.sqlite3
